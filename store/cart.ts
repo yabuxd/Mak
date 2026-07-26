@@ -16,6 +16,9 @@ type CartState = {
   paymentMethod: PaymentMethod;
   lastOrderId: string | null;
   pulse: boolean;
+  drawerOpen: boolean;
+  openDrawer: () => void;
+  closeDrawer: () => void;
   addItem: (product: Product) => void;
   removeItem: (productId: string) => void;
   setQuantity: (productId: string, quantity: number) => void;
@@ -34,6 +37,10 @@ export const useCartStore = create<CartState>((set, get) => ({
   paymentMethod: "Cash on Delivery",
   lastOrderId: null,
   pulse: false,
+  drawerOpen: false,
+
+  openDrawer: () => set({ drawerOpen: true }),
+  closeDrawer: () => set({ drawerOpen: false }),
 
   addItem: (product) => {
     const existing = get().items.find((i) => i.product.id === product.id);
@@ -75,7 +82,7 @@ export const useCartStore = create<CartState>((set, get) => ({
 
   placeOrder: () => {
     const id = `ORD-${1043 + Math.floor(Math.random() * 50)}`;
-    set({ lastOrderId: id, items: [] });
+    set({ lastOrderId: id, items: [], drawerOpen: false });
     return id;
   },
 

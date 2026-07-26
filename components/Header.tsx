@@ -19,6 +19,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const count = useCartStore((s) => s.itemCount());
   const pulse = useCartStore((s) => s.pulse);
+  const openDrawer = useCartStore((s) => s.openDrawer);
 
   return (
     <header className="sticky top-0 z-50 border-b border-black/10 bg-white/95 backdrop-blur">
@@ -47,12 +48,13 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Link
-            href="/menu"
+          <button
+            type="button"
+            onClick={openDrawer}
             className={`relative flex h-10 w-10 items-center justify-center rounded-full border border-black/10 transition hover:border-mak-red hover:text-mak-red ${
               pulse ? "animate-cart-pulse" : ""
             }`}
-            aria-label="Cart"
+            aria-label={`Cart, ${count} item${count === 1 ? "" : "s"}`}
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M6 6h15l-1.5 9h-12z" />
@@ -65,7 +67,7 @@ export function Header() {
                 {count}
               </span>
             )}
-          </Link>
+          </button>
 
           <Link
             href="/menu"

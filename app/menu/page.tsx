@@ -1,16 +1,15 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { CartDrawer } from "@/components/CartDrawer";
 import { ProductCard } from "@/components/ProductCard";
 import { CATEGORIES, PRODUCTS, type Category } from "@/lib/mock-data";
 import { useCartStore } from "@/store/cart";
 
 export default function MenuPage() {
   const [category, setCategory] = useState<Category>("Pizza");
-  const [cartOpen, setCartOpen] = useState(false);
   const count = useCartStore((s) => s.itemCount());
   const pulse = useCartStore((s) => s.pulse);
+  const openDrawer = useCartStore((s) => s.openDrawer);
 
   const items = useMemo(
     () => PRODUCTS.filter((p) => p.category === category),
@@ -26,7 +25,7 @@ export default function MenuPage() {
         </div>
         <button
           type="button"
-          onClick={() => setCartOpen(true)}
+          onClick={openDrawer}
           className={`relative rounded-full border border-black/10 px-4 py-2 text-sm font-semibold transition hover:border-mak-red hover:text-mak-red ${
             pulse ? "animate-cart-pulse" : ""
           }`}
@@ -57,8 +56,6 @@ export default function MenuPage() {
           <ProductCard key={product.id} product={product} />
         ))}
       </div>
-
-      <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
     </div>
   );
 }
