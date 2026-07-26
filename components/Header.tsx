@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Logo } from "@/components/Logo";
 import { useCartStore } from "@/store/cart";
 
@@ -21,12 +21,25 @@ export function Header() {
   const pulse = useCartStore((s) => s.pulse);
   const openDrawer = useCartStore((s) => s.openDrawer);
 
-  return (
-    <header className="sticky top-0 z-50 border-b border-black/10 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:h-18 md:px-6">
-        <Logo size="sm" />
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
 
-        <nav className="hidden items-center gap-6 md:flex">
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  return (
+    <header className="safe-pt sticky top-0 z-50 border-b border-black/10 bg-white/95 backdrop-blur">
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-3 sm:h-16 sm:px-4 md:px-6">
+        <div className="min-w-0 flex-1">
+          <Logo size="sm" />
+        </div>
+
+        <nav className="hidden items-center gap-6 lg:flex">
           {NAV.map((item) => {
             const active =
               item.href === "/"
@@ -47,7 +60,7 @@ export function Header() {
           })}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <button
             type="button"
             onClick={openDrawer}
@@ -71,16 +84,17 @@ export function Header() {
 
           <Link
             href="/menu"
-            className="hidden rounded bg-mak-red px-4 py-2 text-sm font-semibold text-white transition hover:bg-mak-red-dark sm:inline-flex"
+            className="hidden rounded bg-mak-red px-4 py-2 text-sm font-semibold text-white transition hover:bg-mak-red-dark md:inline-flex"
           >
             Order Now
           </Link>
 
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded border border-black/10 md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded border border-black/10 lg:hidden"
             onClick={() => setOpen((v) => !v)}
             aria-label="Toggle menu"
+            aria-expanded={open}
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               {open ? (
@@ -94,14 +108,14 @@ export function Header() {
       </div>
 
       {open && (
-        <div className="border-t border-black/10 bg-white px-4 py-3 md:hidden">
-          <nav className="flex flex-col gap-2">
+        <div className="border-t border-black/10 bg-white px-3 py-3 sm:px-4 lg:hidden">
+          <nav className="flex flex-col gap-1">
             {NAV.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="rounded px-2 py-2 text-sm font-medium hover:bg-mak-cream hover:text-mak-red"
+                className="rounded px-3 py-3 text-sm font-medium hover:bg-mak-cream hover:text-mak-red"
               >
                 {item.label}
               </Link>
@@ -109,7 +123,7 @@ export function Header() {
             <Link
               href="/menu"
               onClick={() => setOpen(false)}
-              className="mt-1 rounded bg-mak-red px-3 py-2 text-center text-sm font-semibold text-white"
+              className="mt-1 rounded bg-mak-red px-3 py-3 text-center text-sm font-semibold text-white"
             >
               Order Now
             </Link>

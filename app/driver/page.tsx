@@ -19,9 +19,9 @@ export default function DriverPage() {
   };
 
   return (
-    <div className="min-h-screen bg-mak-charcoal py-10">
-      <div className="mx-auto mb-8 max-w-lg px-4 text-center text-white">
-        <h1 className="font-display text-4xl">Driver App</h1>
+    <div className="min-h-screen bg-mak-charcoal px-3 py-6 sm:px-4 sm:py-10">
+      <div className="mx-auto mb-6 max-w-lg text-center text-white sm:mb-8">
+        <h1 className="font-display text-3xl sm:text-4xl">Driver App</h1>
         <p className="mt-2 text-sm text-white/70">
           Mobile-style mockup — accept, pick up, navigate, complete.
         </p>
@@ -32,19 +32,15 @@ export default function DriverPage() {
 
       <PhoneFrame title={titles[screen]}>
         {screen === "available" && (
-          <div className="space-y-3 p-4">
+          <div className="space-y-3 p-3 sm:p-4">
             {DRIVER_AVAILABLE.map((order) => (
               <div
                 key={order.id}
                 className="border border-black/10 bg-white p-4 shadow-sm"
               >
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <p className="font-semibold text-mak-black">{order.id}</p>
-                    <p className="mt-1 text-sm text-mak-muted">{order.address}</p>
-                    <p className="mt-1 text-xs font-medium text-mak-red">{order.distance}</p>
-                  </div>
-                </div>
+                <p className="font-semibold text-mak-black">{order.id}</p>
+                <p className="mt-1 text-sm text-mak-muted">{order.address}</p>
+                <p className="mt-1 text-xs font-medium text-mak-red">{order.distance}</p>
                 <button
                   type="button"
                   className="mt-3 w-full rounded bg-mak-green py-2.5 text-sm font-semibold text-white transition hover:brightness-110"
@@ -61,7 +57,7 @@ export default function DriverPage() {
         )}
 
         {screen === "details" && active && (
-          <div className="flex h-full min-h-[520px] flex-col p-4">
+          <div className="flex min-h-[480px] flex-col p-4 sm:min-h-[520px]">
             <div className="flex-1 space-y-4">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-mak-muted">
@@ -69,7 +65,7 @@ export default function DriverPage() {
                 </p>
                 <p className="font-semibold">{active.customer}</p>
                 <p className="text-sm text-mak-muted">{active.phone}</p>
-                <p className="mt-1 text-sm">{active.address}</p>
+                <p className="mt-1 break-words text-sm">{active.address}</p>
               </div>
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-mak-muted">
@@ -77,11 +73,11 @@ export default function DriverPage() {
                 </p>
                 <ul className="mt-2 space-y-1">
                   {active.items.map((item) => (
-                    <li key={item.name} className="flex justify-between text-sm">
-                      <span>
+                    <li key={item.name} className="flex justify-between gap-2 text-sm">
+                      <span className="min-w-0 truncate">
                         {item.qty}× {item.name}
                       </span>
-                      <span>{item.price * item.qty} ETB</span>
+                      <span className="shrink-0">{item.price * item.qty} ETB</span>
                     </li>
                   ))}
                 </ul>
@@ -102,10 +98,12 @@ export default function DriverPage() {
         )}
 
         {screen === "map" && active && (
-          <div className="flex min-h-[520px] flex-col">
+          <div className="flex min-h-[480px] flex-col sm:min-h-[520px]">
             <div className="relative flex-1 bg-gradient-to-br from-emerald-100 via-sky-100 to-amber-50">
-              <div className="absolute inset-6 rounded-lg border-2 border-dashed border-mak-black/20 bg-white/40 p-4">
-                <p className="text-xs font-semibold uppercase text-mak-muted">Map placeholder</p>
+              <div className="absolute inset-4 rounded-lg border-2 border-dashed border-mak-black/20 bg-white/40 p-3 sm:inset-6 sm:p-4">
+                <p className="text-xs font-semibold uppercase text-mak-muted">
+                  Map placeholder
+                </p>
                 <div className="mt-6 flex items-center justify-center gap-3">
                   <span className="flex h-10 w-10 items-center justify-center rounded-full bg-mak-red text-xs font-bold text-white">
                     You
@@ -134,13 +132,15 @@ export default function DriverPage() {
         )}
 
         {screen === "complete" && (
-          <div className="flex min-h-[520px] flex-col items-center justify-center gap-4 p-6 text-center">
+          <div className="flex min-h-[480px] flex-col items-center justify-center gap-4 p-6 text-center sm:min-h-[520px]">
             <div className="flex h-20 w-20 items-center justify-center rounded-full bg-mak-green text-white">
               <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                 <path d="M5 12l5 5L20 7" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </div>
-            <h3 className="font-display text-3xl text-mak-black">Delivered Successfully</h3>
+            <h3 className="font-display text-2xl text-mak-black sm:text-3xl">
+              Delivered Successfully
+            </h3>
             <p className="text-sm text-mak-muted">
               {active?.id} completed. Great work!
             </p>

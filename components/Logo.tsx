@@ -7,22 +7,26 @@ type LogoProps = {
 };
 
 export function Logo({ size = "md", showText = true, className = "" }: LogoProps) {
-  const dims = { sm: 36, md: 48, lg: 72 }[size];
+  const dims = { sm: 36, md: 48, lg: 64 }[size];
   const textClass =
     size === "lg"
-      ? "text-3xl md:text-5xl"
+      ? "text-2xl sm:text-3xl md:text-5xl"
       : size === "sm"
-        ? "text-sm"
-        : "text-base md:text-lg";
+        ? "text-xs sm:text-sm"
+        : "text-sm sm:text-base md:text-lg";
 
   return (
-    <Link href="/" className={`inline-flex items-center gap-2 ${className}`}>
+    <Link
+      href="/"
+      className={`inline-flex min-w-0 max-w-full items-center gap-2 ${className}`}
+    >
       <svg
         width={dims}
         height={dims}
         viewBox="0 0 80 80"
         fill="none"
         aria-hidden
+        className="shrink-0"
       >
         <circle cx="40" cy="40" r="38" fill="#F97316" stroke="#0A0A0A" strokeWidth="3" />
         <ellipse cx="40" cy="52" rx="18" ry="16" fill="#F5D0C5" />
@@ -56,7 +60,8 @@ export function Logo({ size = "md", showText = true, className = "" }: LogoProps
       </svg>
       {showText && (
         <span className={`font-display leading-none text-mak-black ${textClass}`}>
-          MAK PIZZA &amp; BURGER
+          <span className="sm:hidden">MAK</span>
+          <span className="hidden sm:inline">MAK PIZZA &amp; BURGER</span>
         </span>
       )}
     </Link>

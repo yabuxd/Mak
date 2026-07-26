@@ -28,7 +28,7 @@ export function ProductCard({ product }: { product: Product }) {
           <button
             type="button"
             onClick={() => addItem(product)}
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-mak-green text-lg font-bold text-white transition hover:scale-105 hover:brightness-110"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-mak-green text-lg font-bold text-white transition hover:scale-105 hover:brightness-110 sm:h-9 sm:w-9"
             aria-label={`Add ${product.name} to cart`}
           >
             +

@@ -34,7 +34,7 @@ export default function CheckoutPage() {
   if (items.length === 0) {
     return (
       <div className="mx-auto max-w-lg px-4 py-16 text-center">
-        <h1 className="font-display text-4xl">Checkout</h1>
+        <h1 className="font-display text-3xl sm:text-4xl">Checkout</h1>
         <p className="mt-3 text-mak-muted">Your cart is empty.</p>
         <Link
           href="/menu"
@@ -47,18 +47,20 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="mx-auto max-w-lg px-4 py-8 md:px-6">
-      <h1 className="font-display text-4xl text-mak-black md:text-5xl">Checkout</h1>
+    <div className="mx-auto max-w-lg px-4 pb-28 pt-6 sm:py-8 md:px-6 md:pb-8">
+      <h1 className="font-display text-3xl text-mak-black sm:text-4xl md:text-5xl">
+        Checkout
+      </h1>
 
-      <section className="mt-8 border-b border-black/10 pb-6">
-        <div className="flex items-center justify-between">
+      <section className="mt-6 border-b border-black/10 pb-6 sm:mt-8">
+        <div className="flex items-center justify-between gap-3">
           <h2 className="text-sm font-semibold uppercase tracking-wider text-mak-muted">
             Delivery Address
           </h2>
           {!editingAddress && (
             <button
               type="button"
-              className="text-sm font-semibold text-mak-red hover:underline"
+              className="shrink-0 text-sm font-semibold text-mak-red hover:underline"
               onClick={() => {
                 setDraftAddress(address);
                 setEditingAddress(true);
@@ -73,12 +75,12 @@ export default function CheckoutPage() {
             <input
               value={draftAddress}
               onChange={(e) => setDraftAddress(e.target.value)}
-              className="w-full rounded border border-black/15 px-3 py-2 text-sm outline-none focus:border-mak-red"
+              className="w-full rounded border border-black/15 px-3 py-3 text-sm outline-none focus:border-mak-red sm:py-2"
             />
             <div className="flex gap-2">
               <button
                 type="button"
-                className="rounded bg-mak-red px-3 py-1.5 text-sm font-semibold text-white"
+                className="rounded bg-mak-red px-4 py-2 text-sm font-semibold text-white"
                 onClick={() => {
                   setAddress(draftAddress.trim() || address);
                   setEditingAddress(false);
@@ -88,7 +90,7 @@ export default function CheckoutPage() {
               </button>
               <button
                 type="button"
-                className="rounded border border-black/15 px-3 py-1.5 text-sm"
+                className="rounded border border-black/15 px-4 py-2 text-sm"
                 onClick={() => setEditingAddress(false)}
               >
                 Cancel
@@ -96,7 +98,7 @@ export default function CheckoutPage() {
             </div>
           </div>
         ) : (
-          <p className="mt-2 text-mak-black">{address}</p>
+          <p className="mt-2 break-words text-mak-black">{address}</p>
         )}
       </section>
 
@@ -108,7 +110,7 @@ export default function CheckoutPage() {
           {PAYMENTS.map((method) => (
             <label
               key={method}
-              className={`flex cursor-pointer items-center gap-3 rounded border px-3 py-3 transition ${
+              className={`flex min-h-12 cursor-pointer items-center gap-3 rounded border px-3 py-3 transition ${
                 paymentMethod === method
                   ? "border-mak-red bg-mak-red/5"
                   : "border-black/10 hover:border-black/25"
@@ -131,48 +133,69 @@ export default function CheckoutPage() {
         <h2 className="text-sm font-semibold uppercase tracking-wider text-mak-muted">
           Order Summary
         </h2>
-        <table className="mt-3 w-full text-sm">
-          <thead>
-            <tr className="border-b border-black/10 text-left text-mak-muted">
-              <th className="py-2 font-medium">Item</th>
-              <th className="py-2 font-medium">Qty</th>
-              <th className="py-2 text-right font-medium">Price</th>
-            </tr>
-          </thead>
-          <tbody>
-            {items.map(({ product, quantity }) => (
-              <tr key={product.id} className="border-b border-black/5">
-                <td className="py-2">{product.name}</td>
-                <td className="py-2">{quantity}</td>
-                <td className="py-2 text-right">{product.price * quantity} ETB</td>
+        <div className="mt-3 overflow-x-auto">
+          <table className="w-full min-w-[280px] text-sm">
+            <thead>
+              <tr className="border-b border-black/10 text-left text-mak-muted">
+                <th className="py-2 pr-2 font-medium">Item</th>
+                <th className="py-2 font-medium">Qty</th>
+                <th className="py-2 text-right font-medium">Price</th>
               </tr>
-            ))}
-            <tr className="border-b border-black/5">
-              <td className="py-2 text-mak-muted" colSpan={2}>
-                Delivery fee
-              </td>
-              <td className="py-2 text-right">{DELIVERY_FEE} ETB</td>
-            </tr>
-            <tr>
-              <td className="py-3 font-semibold" colSpan={2}>
-                Total
-              </td>
-              <td className="py-3 text-right font-semibold text-mak-red">
-                {total} ETB
-              </td>
-            </tr>
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {items.map(({ product, quantity }) => (
+                <tr key={product.id} className="border-b border-black/5">
+                  <td className="max-w-[10rem] truncate py-2 pr-2 sm:max-w-none">
+                    {product.name}
+                  </td>
+                  <td className="py-2">{quantity}</td>
+                  <td className="whitespace-nowrap py-2 text-right">
+                    {product.price * quantity} ETB
+                  </td>
+                </tr>
+              ))}
+              <tr className="border-b border-black/5">
+                <td className="py-2 text-mak-muted" colSpan={2}>
+                  Delivery fee
+                </td>
+                <td className="whitespace-nowrap py-2 text-right">
+                  {DELIVERY_FEE} ETB
+                </td>
+              </tr>
+              <tr>
+                <td className="py-3 font-semibold" colSpan={2}>
+                  Total
+                </td>
+                <td className="whitespace-nowrap py-3 text-right font-semibold text-mak-red">
+                  {total} ETB
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
         <p className="mt-1 text-xs text-mak-muted">Subtotal {subtotal} ETB</p>
       </section>
 
-      <button
-        type="button"
-        onClick={handlePlaceOrder}
-        className="w-full rounded bg-mak-red py-3.5 text-sm font-semibold text-white transition hover:bg-mak-red-dark"
-      >
-        Place Order
-      </button>
+      <div className="hidden sm:block">
+        <button
+          type="button"
+          onClick={handlePlaceOrder}
+          className="w-full rounded bg-mak-red py-3.5 text-sm font-semibold text-white transition hover:bg-mak-red-dark"
+        >
+          Place Order
+        </button>
+      </div>
+
+      <div className="safe-pb fixed inset-x-0 bottom-0 z-40 border-t border-black/10 bg-white/95 p-3 backdrop-blur sm:hidden">
+        <button
+          type="button"
+          onClick={handlePlaceOrder}
+          className="flex w-full items-center justify-between rounded bg-mak-red px-4 py-3.5 text-sm font-semibold text-white"
+        >
+          <span>Place Order</span>
+          <span>{total} ETB</span>
+        </button>
+      </div>
     </div>
   );
 }

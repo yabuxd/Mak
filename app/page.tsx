@@ -9,33 +9,35 @@ export default function HomePage() {
       <Hero />
       <FeatureRow />
       <WhyChooseUs />
-      <section className="bg-mak-black py-14 text-center text-white">
-        <h2 className="font-display text-4xl md:text-5xl">Ready to order?</h2>
-        <p className="mx-auto mt-3 max-w-md text-white/70">
+      <section className="bg-mak-black px-4 py-12 text-center text-white sm:py-14">
+        <h2 className="font-display text-3xl sm:text-4xl md:text-5xl">
+          Ready to order?
+        </h2>
+        <p className="mx-auto mt-3 max-w-md text-sm text-white/70 sm:text-base">
           Explore the full demo: customer menu, admin dashboard, and driver app.
         </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-3">
+        <div className="mx-auto mt-6 flex max-w-md flex-col gap-3 sm:max-w-none sm:flex-row sm:flex-wrap sm:justify-center">
           <Link
             href="/menu"
-            className="rounded bg-mak-red px-5 py-2.5 text-sm font-semibold transition hover:bg-mak-red-dark"
+            className="rounded bg-mak-red px-5 py-3 text-sm font-semibold transition hover:bg-mak-red-dark sm:py-2.5"
           >
             Order Now
           </Link>
           <Link
             href="/admin"
-            className="rounded border border-white/30 px-5 py-2.5 text-sm font-semibold transition hover:bg-white hover:text-mak-black"
+            className="rounded border border-white/30 px-5 py-3 text-sm font-semibold transition hover:bg-white hover:text-mak-black sm:py-2.5"
           >
             Admin Demo
           </Link>
           <Link
             href="/driver"
-            className="rounded border border-white/30 px-5 py-2.5 text-sm font-semibold transition hover:bg-white hover:text-mak-black"
+            className="rounded border border-white/30 px-5 py-3 text-sm font-semibold transition hover:bg-white hover:text-mak-black sm:py-2.5"
           >
             Driver Demo
           </Link>
           <Link
             href="/architecture"
-            className="rounded border border-white/30 px-5 py-2.5 text-sm font-semibold transition hover:bg-white hover:text-mak-black"
+            className="rounded border border-white/30 px-5 py-3 text-sm font-semibold transition hover:bg-white hover:text-mak-black sm:py-2.5"
           >
             Architecture
           </Link>

@@ -36,16 +36,16 @@ const FEATURES = [
 export function FeatureRow() {
   return (
     <section className="border-b border-black/10 bg-white">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 md:grid-cols-4 md:px-6">
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-4 py-10 sm:gap-8 sm:py-12 md:grid-cols-4 md:px-6">
         {FEATURES.map((f) => (
-          <div key={f.title} className="flex flex-col items-start gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-mak-red/10 text-mak-red">
+          <div key={f.title} className="flex flex-col items-start gap-2 sm:gap-3">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-mak-red/10 text-mak-red sm:h-11 sm:w-11">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
                 {f.icon}
               </svg>
             </span>
-            <h3 className="font-display text-xl text-mak-black">{f.title}</h3>
-            <p className="text-sm text-mak-muted">{f.desc}</p>
+            <h3 className="font-display text-lg text-mak-black sm:text-xl">{f.title}</h3>
+            <p className="text-xs text-mak-muted sm:text-sm">{f.desc}</p>
           </div>
         ))}
       </div>
