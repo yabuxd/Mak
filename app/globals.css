@@ -1,26 +1,109 @@
 @import "tailwindcss";
 
 :root {
+  --mak-red: #e10600;
+  --mak-red-dark: #b80500;
+  --mak-black: #0a0a0a;
+  --mak-charcoal: #1a1a1a;
+  --mak-muted: #6b6b6b;
+  --mak-cream: #faf7f5;
+  --mak-green: #16a34a;
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0a0a0a;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-mak-red: var(--mak-red);
+  --color-mak-red-dark: var(--mak-red-dark);
+  --color-mak-black: var(--mak-black);
+  --color-mak-charcoal: var(--mak-charcoal);
+  --color-mak-muted: var(--mak-muted);
+  --color-mak-cream: var(--mak-cream);
+  --color-mak-green: var(--mak-green);
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-bebas);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-bebas), Impact, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cart-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.18);
+  }
+}
+
+@keyframes step-glow {
+  from {
+    box-shadow: 0 0 0 0 rgba(225, 6, 0, 0.45);
+  }
+  to {
+    box-shadow: 0 0 0 10px rgba(225, 6, 0, 0);
+  }
+}
+
+.animate-hero-rise {
+  animation: hero-rise 0.7s ease-out both;
+}
+
+.animate-hero-rise-delay {
+  animation: hero-rise 0.7s ease-out 0.15s both;
+}
+
+.animate-hero-rise-delay-2 {
+  animation: hero-rise 0.7s ease-out 0.3s both;
+}
+
+.animate-cart-pulse {
+  animation: cart-pulse 0.4s ease;
+}
+
+.animate-step-glow {
+  animation: step-glow 1.2s ease-out infinite;
+}
+
+.hero-bg {
+  background-image:
+    linear-gradient(
+      105deg,
+      rgba(10, 10, 10, 0.88) 0%,
+      rgba(10, 10, 10, 0.55) 45%,
+      rgba(10, 10, 10, 0.25) 100%
+    ),
+    url("https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=1600&q=80");
+  background-size: cover;
+  background-position: center;
+}
+
+.texture-dots {
+  background-image: radial-gradient(
+    rgba(10, 10, 10, 0.06) 1px,
+    transparent 1px
+  );
+  background-size: 18px 18px;
 }
