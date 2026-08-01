@@ -35,10 +35,15 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <h3 className="font-display text-xl tracking-wide">Contact</h3>
-          <p className="mt-3 text-sm text-white/80">Bole, Addis Ababa, Ethiopia</p>
-          <p className="text-sm text-white/80">+251 911 000 000</p>
-          <p className="break-all text-sm text-white/80">hello@makpizza.et</p>
+          <h3 className="font-display text-xl tracking-wide">Location &amp; Contact</h3>
+          <p className="mt-3 text-sm font-medium text-white/90">Kality Gebriel | ቃሊቲ ገብርኤል</p>
+          <p className="text-sm text-white/70">WQ58+WCR, Addis Ababa (አዲስ አበባ)</p>
+          <div className="mt-2 flex items-center gap-2 text-xs text-amber-400">
+            <span>★ 4.3</span>
+            <span className="text-white/60">• 12 Google ክለሣዎች</span>
+          </div>
+          <p className="mt-1 text-xs text-white/60">ብር 800–1,000 / person ‧ ተዘግቷል (Opens Mon 9 AM)</p>
+          <p className="mt-2 text-sm text-white/80">+251 911 000 000</p>
         </div>
       </div>
       <div className="border-t border-white/10 px-4 py-4 text-center text-xs text-white/50">

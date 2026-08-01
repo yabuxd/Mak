@@ -35,6 +35,22 @@ export type DriverOrder = {
   total: number;
 };
 
+export const STORE_LOCATION = {
+  name: "Mak Pizza & Burger",
+  branch: "Kality Gebriel | ቃሊቲ ገብርኤል",
+  fullName: "Mak Pizza & Burger | Kality Gebriel | ማክ ፒዛና በርገር | ቃሊቲ ገብርኤል",
+  rating: 4.3,
+  reviewCount: 12,
+  reviewsText: "4.3 (12 Google ክለሣዎች)",
+  priceRange: "ብር 800–1,000",
+  category: "ምግብ ቤት",
+  plusCode: "WQ58+WCR",
+  address: "WQ58+WCR, አዲስ አበባ",
+  eta: "23 ደቂቃ",
+  status: "ተዘግቷል · ጥዋት 9 ሰኞ ላይ ይከፈታል",
+  priceReportedCount: 3,
+};
+
 export const DELIVERY_FEE = 20;
 
 export const CATEGORIES: Category[] = ["Pizza", "Burger", "Drinks", "Combo"];

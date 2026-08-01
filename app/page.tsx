@@ -2,11 +2,13 @@ import Link from "next/link";
 import { FeatureRow } from "@/components/FeatureRow";
 import { Hero } from "@/components/Hero";
 import { WhyChooseUs } from "@/components/WhyChooseUs";
+import { StoreLocationCard } from "@/components/StoreLocationCard";
 
 export default function HomePage() {
   return (
     <>
       <Hero />
+      <StoreLocationCard />
       <FeatureRow />
       <WhyChooseUs />
       <section className="bg-mak-black px-4 py-12 text-center text-white sm:py-14">
